@@ -378,19 +378,19 @@
 
   /* iPad / Tablet (768-1024px) */
   @media (min-width: 768px) {
-    h1 { font-size: 2.4rem; padding: 28px 0 8px; }
+    h1 { font-size: 2.6rem; padding: 28px 0 8px; }
     #setup { max-width: 560px; padding: 24px; gap: 24px; }
     .card { padding: 24px; }
-    #game { max-width: 720px; padding: 20px; }
-    .wheel-container { width: min(70vw, 500px); height: min(70vw, 500px); }
-    .letter-btn { width: 52px; height: 52px; font-size: 1.2rem; }
-    .timer-center { width: 140px; height: 140px; }
-    .timer-center .time { font-size: 2.2rem; }
-    .timer-center .label { font-size: 0.8rem; }
-    .theme-display { font-size: 1.5rem; }
-    .current-player { font-size: 1.2rem; }
-    .player-chip { font-size: 1rem; padding: 8px 18px; }
-    button { padding: 12px 22px; font-size: 1rem; }
+    #game { max-width: 800px; padding: 20px; }
+    .wheel-container { width: min(80vw, 600px); height: min(80vw, 600px); }
+    .letter-btn { width: 60px; height: 60px; font-size: 1.4rem; border-radius: 14px; }
+    .timer-center { width: 160px; height: 160px; }
+    .timer-center .time { font-size: 2.6rem; }
+    .timer-center .label { font-size: 0.9rem; }
+    .theme-display { font-size: 1.6rem; }
+    .current-player { font-size: 1.3rem; }
+    .player-chip { font-size: 1.1rem; padding: 10px 20px; }
+    button { padding: 14px 24px; font-size: 1.05rem; }
     .overlay h2 { font-size: 2.5rem; }
     .overlay .winner-name { font-size: 4rem; }
   }
@@ -695,7 +695,15 @@
     advanceToNextPlayer();
 
     if (usedLetters.size === ALPHABET.length) {
-      showToast('Todas as letras foram usadas!');
+      showToast('Todas as letras usadas! Nova rodada...');
+      setTimeout(() => {
+        if (currentRound >= totalRounds) {
+          showFinalScoreboard();
+        } else {
+          startNewRound();
+        }
+      }, 1500);
+      return;
     }
 
     updateGameUI();
